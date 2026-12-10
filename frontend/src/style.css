@@ -53,8 +53,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-copy { position: relative; z-index: 2; padding-bottom: 16px; }
 .eyebrow { display: flex; gap: 11px; align-items: center; margin: 0 0 25px; color: #b6bfd0; font-size: 10px; line-height: 1; letter-spacing: 1.8px; font-weight: 700; }
 .eyebrow-line { display: inline-block; width: 24px; height: 1px; background: var(--violet-light); }
-.hero h1, .section-heading h2, .contact h2 { margin: 0; font-family: 'Manrope', 'Segoe UI', sans-serif; font-size: clamp(42px, 5vw, 64px); font-weight: 600; line-height: 1.12; letter-spacing: -2.7px; }
-.hero h1 span, .section-heading h2 span, .contact h2 span { color: var(--violet-light); }
+.hero h1, .section-heading h2, .section-heading h1, .contact h2, .contact h1 { margin: 0; font-family: 'Manrope', 'Segoe UI', sans-serif; font-size: clamp(42px, 5vw, 64px); font-weight: 600; line-height: 1.12; letter-spacing: -2.7px; }
+.hero h1 span, .section-heading h2 span, .section-heading h1 span, .contact h2 span, .contact h1 span { color: var(--violet-light); }
 .hero-description { max-width: 480px; margin: 23px 0 28px; color: #b6bfd0; font-size: 16px; line-height: 1.8; }
 .hero-actions { display: flex; gap: 27px; align-items: center; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 24px; border: 0; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 700; transition: transform .2s, background .2s, box-shadow .2s; }
@@ -102,8 +102,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-light { background: var(--paper); color: var(--ink); }
 .about-layout { display: grid; grid-template-columns: 1.05fr .95fr; column-gap: 90px; row-gap: 54px; }
 .eyebrow-dark { color: #798291; }
-.section-heading h2 { font-size: clamp(36px, 4vw, 48px); line-height: 1.19; letter-spacing: -2px; }
-.section-light .section-heading h2 span { color: var(--violet); }
+.section-heading :is(h1, h2) { font-size: clamp(36px, 4vw, 48px); line-height: 1.19; letter-spacing: -2px; }
+.section-light .section-heading :is(h1, h2) span { color: var(--violet); }
 .about-copy { align-self: end; padding-bottom: 4px; }
 .about-copy p { margin: 0 0 14px; color: #727c8a; font-size: 14px; line-height: 1.8; }
 .about-copy .lead { color: #273244; font-size: 17px; font-weight: 600; line-height: 1.6; }
@@ -171,7 +171,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .contact { position: relative; overflow: hidden; }
 .contact::before { position: absolute; content: ''; width: 600px; height: 600px; top: -200px; left: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(109,86,233,.16), transparent 68%); }
 .contact-layout { position: relative; display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 100px; }
-.contact h2 { font-size: clamp(38px, 4vw, 50px); }
+.contact :is(h1, h2) { font-size: clamp(38px, 4vw, 50px); }
 .contact-copy > p:not(.eyebrow) { max-width: 420px; margin: 17px 0 25px; color: #abb5c6; font-size: 13px; line-height: 1.8; }
 .contact-options { max-width: 420px; border-top: 1px solid rgba(214,221,238,.16); }
 .contact-options > a { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(214,221,238,.16); }
@@ -258,7 +258,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .strip-item div { gap: 3px; }
   .section-pad { padding: 72px 0; }
   .about-layout { grid-template-columns: 1fr; row-gap: 25px; }
-  .section-heading h2 { font-size: 38px; letter-spacing: -1.7px; }
+  .section-heading :is(h1, h2) { font-size: 38px; letter-spacing: -1.7px; }
   .about-copy .lead { font-size: 15px; }
   .values-grid { grid-column: auto; grid-template-columns: 1fr; gap: 11px; }
   .value-card { min-height: 166px; padding: 24px; }
@@ -276,7 +276,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .service-row p { font-size: 10px; }
   .service-symbol { width: 34px; height: 34px; }
   .contact-layout { grid-template-columns: 1fr; gap: 36px; }
-  .contact h2 { font-size: 39px; letter-spacing: -1.8px; }
+  .contact :is(h1, h2) { font-size: 39px; letter-spacing: -1.8px; }
   .contact-form { padding: 24px 20px; }
   .footer-content { grid-template-columns: 58px 1fr auto; gap: 16px 13px; }
   .footer-brand { width: 56px; height: 56px; grid-column: 1; grid-row: 1; }
@@ -285,6 +285,26 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .back-top { grid-column: 3; grid-row: 2; }
   .footer-content > small { grid-row: 3; line-height: 1.6; }
   .whatsapp-float { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+}
+
+.site-nav > a[aria-current="page"]:not(.nav-contact) { color: var(--violet); }
+:focus-visible { outline: 2px solid var(--violet-light); outline-offset: 4px; }
+.detail-page { min-height: 600px; }
+.detail-layout { display: grid; grid-template-columns: 1fr .85fr; align-items: center; gap: 80px; }
+.detail-back { display: inline-block; margin-bottom: 54px; color: #c4ccda; font-size: 13px; }
+.detail-back:hover { color: var(--violet-light); }
+.detail-page h1 { max-width: 650px; margin: 0; font-family: 'Manrope', sans-serif; font-size: clamp(38px, 5vw, 62px); line-height: 1.12; letter-spacing: -2px; }
+.detail-description { max-width: 550px; margin: 24px 0 30px; color: #b6bfd0; font-size: 16px; line-height: 1.8; }
+.detail-panel { padding: 36px; border: 1px solid rgba(208,218,237,.15); background: var(--navy-soft); }
+.detail-panel h2 { margin: 0; font-family: 'Manrope', sans-serif; font-size: 25px; line-height: 1.3; }
+.detail-panel ul { display: grid; gap: 0; margin: 28px 0; padding: 0; list-style: none; border-top: 1px solid rgba(208,218,237,.15); }
+.detail-panel li { display: flex; gap: 15px; padding: 17px 0; border-bottom: 1px solid rgba(208,218,237,.15); color: #e9edf5; font-size: 14px; line-height: 1.5; }
+.detail-panel li span { color: var(--violet-light); }
+.detail-panel > p:last-child { margin: 0; color: #b6bfd0; font-size: 14px; line-height: 1.6; }
+@media (max-width: 620px) {
+  .detail-layout { grid-template-columns: 1fr; gap: 36px; }
+  .detail-back { margin-bottom: 36px; }
+  .detail-panel { padding: 25px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

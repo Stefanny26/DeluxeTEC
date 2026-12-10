@@ -1,4 +1,5 @@
 import './style.css'
+import { setupPages } from './pages'
 
 const app = document.querySelector<HTMLDivElement>('#app')
 
@@ -55,7 +56,7 @@ app.innerHTML = `
           <div class="visual-caption">Soluciones que conectan<br />con lo que más importa.</div>
         </div>
       </div>
-      <a class="scroll-cue" href="#nosotros"><span></span> Desliza para descubrir</a>
+      <a class="scroll-cue" href="#nosotros"><span></span> Conoce nuestra empresa</a>
     </section>
 
     <section class="intro-strip" aria-label="Resumen de soluciones">
@@ -194,6 +195,8 @@ app.innerHTML = `
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.6 12.6 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.7 12.7 0 1 0 16 3.2Zm0 22.9c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.2 10.2 0 1 1 16 26.1Zm5.6-7.7c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
   </a>
 `
+
+setupPages(app)
 
 const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle')
 const navigation = document.querySelector<HTMLElement>('.site-nav')
